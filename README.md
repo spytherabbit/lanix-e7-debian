@@ -10,7 +10,7 @@
 Esta es la versión **(SD)**: un sistema **no destructivo** que se ejecuta **desde la microSD** y **no borra ni modifica Android**. Android sigue instalado en la memoria interna y puedes volver a él cuando quieras.
 
 - **Licencia:** MIT (`LICENSE`)
-- **Versión estable:** [v1.0](https://github.com/wImao/lanix-e7-debian/releases/tag/v1.0)
+- **Versión estable:** [v1.0](https://github.com/spytherabbit/lanix-e7-debian/releases/tag/v1.0)
 
 ## Contenido de Releases
 
@@ -45,7 +45,7 @@ Los scripts están en `rootfs/etc/init.d/`, el initramfs en `initramfs/init` y l
 
 ## Instalación
 
-1. **Descarga** `debian_lanix_sd.img.xz` desde [Releases v1.0](https://github.com/wImao/lanix-e7-debian/releases/tag/v1.0) y **descomprímelo** para obtener `debian_lanix_sd.img` (~1.4 GB):
+1. **Descarga** `debian_lanix_sd.img.xz` desde [Releases v1.0](https://github.com/spytherabbit/lanix-e7-debian/releases/tag/v1.0) y **descomprímelo** para obtener `debian_lanix_sd.img` (~1.4 GB):
    - Linux: `xz -d debian_lanix_sd.img.xz`
    - Windows: clic derecho → 7-Zip → *Extraer aquí*.
 
@@ -56,7 +56,7 @@ Los scripts están en `rootfs/etc/init.d/`, el initramfs en `initramfs/init` y l
    ```
 
 2. **Opción A — Con Hybrid Boot (recomendada):**
-   1. Instala [lanix-e7-hybrid-boot](https://github.com/wImao/lanix-e7-hybrid-boot) (respaldando antes tu `boot` original).
+   1. Instala [lanix-e7-hybrid-boot](https://github.com/spytherabbit/lanix-e7-hybrid-boot) (respaldando antes tu `boot` original).
    2. Formatea una microSD en **FAT32** y crea la carpeta `linux`.
    3. Copia `debian_lanix_sd.img` dentro de `linux/` (puedes renombrarlo a `debian.img`).
    4. Inserta la microSD y enciende: arranca Debian. Sin la microSD (o sin la imagen) arranca Android, **sin reflashear**.
@@ -66,7 +66,7 @@ Los scripts están en `rootfs/etc/init.d/`, el initramfs en `initramfs/init` y l
       - Linux: `sudo dd if=debian_lanix_sd.img of=/dev/sdX bs=4M conv=fsync status=progress` (revisa bien que `/dev/sdX` sea la microSD).
       - Windows: BalenaEtcher o Rufus.
    2. **Respalda tu `boot` original.**
-   3. Flashea `boot_debian_sd.img` en la partición `boot` (offset `0x00020000`) con RKDevTool, o desde TWRP ([lanix-e7-twrp](https://github.com/wImao/lanix-e7-twrp)).
+   3. Flashea `boot_debian_sd.img` en la partición `boot` (offset `0x00020000`) con RKDevTool, o desde TWRP ([lanix-e7-twrp](https://github.com/spytherabbit/lanix-e7-twrp)).
    4. Para volver a Android, restaura tu `boot` original.
 
 4. **Paquetes, Xorg y entorno gráfico:**
@@ -76,7 +76,7 @@ Los scripts están en `rootfs/etc/init.d/`, el initramfs en `initramfs/init` y l
      apt-get install --no-install-recommends -y xterm xserver-xorg-input-libinput && apt-get clean
      ```
    - Configuración de Xorg verificada en hardware (`modesetting` + `libinput` para el táctil `gslX680-d708` en `/dev/input/event0`): copia `xorg/10-lanix-fbdev.conf` a `/etc/X11/xorg.conf.d/10-lanix-fbdev.conf`.
-   - Para el entorno gráfico táctil instala [lanix-shell](https://github.com/wImao/lanix-shell) siguiendo su guía de instalación.
+   - Para el entorno gráfico táctil instala [lanix-shell](https://github.com/spytherabbit/lanix-shell) siguiendo su guía de instalación.
 
 ## ⚠️ Advertencias y errores conocidos / por corregir
 
@@ -90,6 +90,6 @@ Los scripts están en `rootfs/etc/init.d/`, el initramfs en `initramfs/init` y l
 
 ## Proyectos relacionados
 
-- [lanix-e7-hybrid-boot](https://github.com/wImao/lanix-e7-hybrid-boot) — arranque híbrido Linux/Android desde microSD
-- [lanix-e7-twrp](https://github.com/wImao/lanix-e7-twrp) — TWRP 8.1 para Lanix Ilium Pad E7
-- [lanix-shell](https://github.com/wImao/lanix-shell) — launcher táctil para Debian en la Lanix E7
+- [lanix-e7-hybrid-boot](https://github.com/spytherabbit/lanix-e7-hybrid-boot) — arranque híbrido Linux/Android desde microSD
+- [lanix-e7-twrp](https://github.com/spytherabbit/lanix-e7-twrp) — TWRP 8.1 para Lanix Ilium Pad E7
+- [lanix-shell](https://github.com/spytherabbit/lanix-shell) — launcher táctil para Debian en la Lanix E7
