@@ -93,3 +93,15 @@ Los scripts están en `rootfs/etc/init.d/`, el initramfs en `initramfs/init` y l
 - [lanix-e7-hybrid-boot](https://github.com/spytherabbit/lanix-e7-hybrid-boot) — arranque híbrido Linux/Android desde microSD
 - [lanix-e7-twrp](https://github.com/spytherabbit/lanix-e7-twrp) — TWRP 8.1 para Lanix Ilium Pad E7
 - [lanix-shell](https://github.com/spytherabbit/lanix-shell) — launcher táctil para Debian en la Lanix E7
+
+## Hecho con Grok Bot
+
+Este proyecto se desarrolló con la ayuda del asistente de inteligencia artificial **Grok Bot**. **spytherabbit** dirigió el trabajo: aportó las ideas y los requisitos, hizo las pruebas en el hardware real y decidió la clasificación de las versiones.
+
+### Créditos
+
+- **Debian 12 (bookworm)**: sistema base y paquetes del Proyecto Debian.
+- **Kernel Linux 4.4.103**: kernel de fábrica de la Lanix Ilium Pad E7 (Rockchip RK3126C); su configuración está en `docs/kernel-4.4.103.config`.
+- **Rockchip**: herramientas de flasheo RKDevTool y formato de imagen de arranque de la plataforma RK3126C.
+- **X.Org** (`modesetting` + `libinput`): servidor gráfico usado por el entorno de escritorio.
+- El descargo de responsabilidad del inicio es una adaptación del aviso clásico de la comunidad Android/XDA ("…ni guerras termonucleares…").
